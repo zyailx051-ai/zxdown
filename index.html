@@ -1,0 +1,131 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZxDown — Downloader Serba Bisa</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b0f1a;color:#eef2ff;min-height:100vh}
+#loader{position:fixed;inset:0;background:#0b0f1a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:99;transition:opacity .6s}
+.logo{font-size:42px;font-weight:900;letter-spacing:-1px}.logo span{color:#38e1c6}
+.bar{width:220px;height:8px;background:#1c2740;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#38e1c6,#7c6cff);animation:load 1.6s ease forwards}
+@keyframes load{to{width:100%}}
+.wrap{max-width:860px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:38px;margin:8px 0 4px}.sub{color:#9fb0d0;margin-bottom:22px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{border:1px solid #26345a;background:#121a2e;color:#cfe0ff;padding:11px 16px;border-radius:99px;cursor:pointer;font-weight:700}
+.tab.on{background:linear-gradient(90deg,#38e1c6,#7c6cff);color:#08111f;border-color:transparent}
+.card{background:#121a2e;border:1px solid #22315a;border-radius:20px;padding:20px;box-shadow:0 18px 50px rgba(0,0,0,.35);animation:up .5s ease}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1}}
+input[type=url]{width:100%;padding:16px;border-radius:14px;border:1px solid #2b3d6e;background:#0b1224;color:#fff;font-size:16px}
+.btn{margin-top:12px;width:100%;padding:16px;border:0;border-radius:14px;background:linear-gradient(90deg,#38e1c6,#7c6cff);color:#08111f;font-weight:900;font-size:16px;cursor:pointer}
+.btn:disabled{opacity:.55}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.opt{display:block;text-align:center;padding:16px 10px;border-radius:16px;background:#0b1224;border:1px solid #2b3d6e;color:#fff;text-decoration:none;font-weight:800}
+.opt small{display:block;color:#9fb0d0;font-weight:600;margin-top:4px}
+.thumb{width:100%;max-height:420px;object-fit:contain;border-radius:16px;background:#000}
+.note{color:#9fb0d0;font-size:14px;line-height:1.55}.err{color:#ff8fa3}.ok{color:#38e1c6}
+select,input[type=file]{width:100%;padding:14px;border-radius:14px;border:1px solid #2b3d6e;background:#0b1224;color:#fff;margin-top:10px}
+video{width:100%;border-radius:16px;margin-top:14px;background:#000}
+.hide{display:none}footer{color:#7186ad;text-align:center;margin-top:28px;font-size:13px}
+</style></head><body>
+<div id="loader"><div class="logo">Zx<span>Down</span></div><div class="bar"><i></i></div><div class="note">Memuat…</div></div>
+<div class="wrap">
+<div class="logo">Zx<span>Down</span></div>
+<h1>Downloader serba bisa</h1>
+<p class="sub">Tempel link, proses, pilih mau video, MP3, atau HD tanpa watermark. Ada bypass link pendek dan kompres video buat TikTok juga.</p>
+<div class="tabs">
+<button class="tab on" data-t="dl">Downloader</button>
+<button class="tab" data-t="bp">Bypass Link</button>
+<button class="tab" data-t="cp">Kompres Video</button>
+</div>
+
+<section id="dl" class="card">
+<input id="url" type="url" placeholder="Tempel link TikTok / YouTube / Instagram / X / Facebook…">
+<button class="btn" id="go">Proses Link</button>
+<p class="note">TikTok: video tanpa watermark, versi HD, dan MP3. Platform lain diproses lewat mesin downloader umum, hasil tergantung link-nya publik atau tidak.</p>
+<div id="res"></div>
+</section>
+
+<section id="bp" class="card hide">
+<input id="burl" type="url" placeholder="Tempel link pendek: sfl.gl dan subdomainnya, safelinku, exe.io, ouo.io, adf.ly, linkvertise, shrinkme, gplinks, bit.ly, s.id, dan lain-lain…">
+<button class="btn" id="bgo">Bypass Link</button>
+<p class="note">Link pendek dibuka sampai tujuan akhirnya, jadi lu dapat link langsungnya tanpa muter lewat halaman iklan. Kalau link-nya pakai captcha atau timer wajib dari servernya, itu nggak bisa dilewati dari sini dan akan dibilang apa adanya.</p>
+<div id="bres"></div>
+</section>
+
+<section id="cp" class="card hide">
+<input id="file" type="file" accept="video/*">
+<select id="preset">
+<option value="1080">TikTok HD 1080x1920, bitrate tinggi, kualitas dijaga</option>
+<option value="720">TikTok Ringan 720x1280, file lebih kecil</option>
+<option value="original">Ukuran asli, kompres bitrate aja</option>
+</select>
+<button class="btn" id="cgo">Kompres Video</button>
+<p class="note">Video diproses langsung di browser HP lu, nggak di-upload ke mana-mana. Hasilnya dioptimalkan buat TikTok: resolusi vertikal, bitrate pas, biar pas di-post lewat aplikasi TikTok atau tiktok.com kompres ulangnya sekecil mungkin. Jujur bre: nggak ada cara bikin TikTok 100% nggak kompres sama sekali, dan video burik nggak bisa jadi HD asli, tapi cara ini bikin hasil akhirnya paling bersih.</p>
+<div id="cres"></div>
+</section>
+<footer>ZxDown • Pakai buat konten milik sendiri atau yang lu punya izin download-nya.</footer>
+</div>
+<script>
+setTimeout(()=>{const l=document.getElementById('loader');l.style.opacity=0;setTimeout(()=>l.remove(),650)},1700);
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');['dl','bp','cp'].forEach(id=>document.getElementById(id).classList.toggle('hide',id!==b.dataset.t))});
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('go').onclick=async()=>{
+ const url=document.getElementById('url').value.trim(),res=document.getElementById('res'),btn=document.getElementById('go');
+ if(!url){res.innerHTML='<p class="err">Tempel link-nya dulu bre.</p>';return}
+ btn.disabled=true;btn.textContent='Memproses…';res.innerHTML='<p class="note">Lagi ngambil data videonya…</p>';
+ try{
+  const r=await fetch('/api/download?url='+encodeURIComponent(url));const d=await r.json();
+  if(!d.ok)throw new Error(d.error||'Gagal memproses link ini.');
+  res.innerHTML=(d.cover?`<img class="thumb" src="${esc(d.cover)}" alt="">`:'')+
+   `<p><b>${esc(d.title||'Video')}</b>${d.author?'<br><span class="note">'+esc(d.author)+'</span>':''}</p>
+    <div class="opts">
+    ${d.video?`<a class="opt" href="${esc(d.video)}" target="_blank" rel="noopener">Video<small>tanpa watermark</small></a>`:''}
+    ${d.hd?`<a class="opt" href="${esc(d.hd)}" target="_blank" rel="noopener">Video HD<small>kualitas tertinggi</small></a>`:''}
+    ${d.audio?`<a class="opt" href="${esc(d.audio)}" target="_blank" rel="noopener">MP3<small>audio saja</small></a>`:''}
+    </div><p class="note">Kalau tombolnya membuka video di tab baru, tekan lama videonya lalu pilih Download / Simpan video.</p>`;
+ }catch(e){res.innerHTML='<p class="err">'+esc(e.message)+'</p>'}
+ btn.disabled=false;btn.textContent='Proses Link';
+};
+document.getElementById('bgo').onclick=async()=>{
+ const url=document.getElementById('burl').value.trim(),res=document.getElementById('bres'),btn=document.getElementById('bgo');
+ if(!url){res.innerHTML='<p class="err">Tempel link pendeknya dulu bre.</p>';return}
+ btn.disabled=true;btn.textContent='Membuka link…';res.innerHTML='<p class="note">Lagi ngikutin arah link-nya sampai tujuan akhir…</p>';
+ try{
+  const r=await fetch('/api/bypass?url='+encodeURIComponent(url));const d=await r.json();
+  if(!d.ok)throw new Error(d.error||'Link ini nggak bisa dibuka sampai akhir.');
+  res.innerHTML=`<p class="ok"><b>Link langsungnya:</b></p><p style="word-break:break-all">${esc(d.final)}</p>
+   <div class="opts"><a class="opt" href="${esc(d.final)}" target="_blank" rel="noopener">Buka Link Langsung<small>tanpa halaman iklan</small></a></div>
+   ${d.chain&&d.chain.length>1?'<p class="note">Lewat '+d.chain.length+' lompatan: '+d.chain.map(esc).join(' → ')+'</p>':''}`;
+ }catch(e){res.innerHTML='<p class="err">'+esc(e.message)+'</p>'}
+ btn.disabled=false;btn.textContent='Bypass Link';
+};
+document.getElementById('cgo').onclick=async()=>{
+ const f=document.getElementById('file').files[0],res=document.getElementById('cres'),btn=document.getElementById('cgo'),preset=document.getElementById('preset').value;
+ if(!f){res.innerHTML='<p class="err">Pilih video-nya dulu bre.</p>';return}
+ btn.disabled=true;btn.textContent='Mengompres… jangan tutup halaman ini';
+ res.innerHTML='<p class="note">Lagi proses di browser lu, video diputar sekali sambil direkam ulang dengan bitrate TikTok…</p>';
+ try{
+  const src=URL.createObjectURL(f),v=document.createElement('video');
+  v.src=src;v.muted=false;v.playsInline=true;
+  await new Promise((ok,no)=>{v.onloadedmetadata=ok;v.onerror=no});
+  let w=v.videoWidth,h=v.videoHeight;
+  if(preset!=='original'){const t=+preset;const scale=Math.min(1,t/Math.max(w,h)* (h>=w?1920/1080:1)); if(h>=w){h=Math.round(h*Math.min(1,(t*16/9)/h));w=Math.round(w*h/v.videoHeight)} else {w=Math.min(w,t);h=Math.round(v.videoHeight*w/v.videoWidth)}}
+  w-=w%2;h-=h%2;
+  const c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d');
+  const stream=c.captureStream(30);
+  try{const ac=new (window.AudioContext||window.webkitAudioContext)();await ac.resume();const dest=ac.createMediaStreamDestination();ac.createMediaElementSource(v).connect(dest);dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t))}catch(e){}
+  const mime=MediaRecorder.isTypeSupported('video/mp4')?'video/mp4':'video/webm';
+  const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:8000000,audioBitsPerSecond:192000});
+  const chunks=[];rec.ondataavailable=e=>chunks.push(e.data);
+  const done=new Promise(ok=>rec.onstop=ok);
+  rec.start(500);await v.play();
+  const prog=setInterval(()=>{if(v.duration)res.innerHTML='<p class="note">Mengompres… '+Math.min(100,Math.round(v.currentTime/v.duration*100))+'% — jangan tutup halaman ini bre.</p>'},500);
+  (function draw(){if(v.ended||v.paused){rec.stop();return}ctx.drawImage(v,0,0,w,h);requestAnimationFrame(draw)})();
+  await done;clearInterval(prog);
+  const blob=new Blob(chunks,{type:mime}),out=URL.createObjectURL(blob),ext=mime.includes('mp4')?'mp4':'webm';
+  res.innerHTML=`<p class="ok"><b>Selesai.</b> Ukuran awal ${(f.size/1048576).toFixed(1)} MB, hasil ${(blob.size/1048576).toFixed(1)} MB, resolusi ${w}x${h}.</p>
+   <video src="${out}" controls playsinline></video>
+   <div class="opts"><a class="opt" href="${out}" download="zxdown-tiktok.${ext}">Download Hasil Kompres<small>siap post ke TikTok</small></a></div>
+   <p class="note">Post lewat aplikasi TikTok atau tiktok.com. Kalau hasilnya WebM dan TikTok nolak, pakai browser Chrome terbaru biar hasilnya MP4.</p>`;
+ }catch(e){res.innerHTML='<p class="err">Gagal kompres di browser ini. Coba Chrome terbaru, atau video yang lebih pendek dulu.</p>'}
+ btn.disabled=false;btn.textContent='Kompres Video';
+};
+</script></body></html>
